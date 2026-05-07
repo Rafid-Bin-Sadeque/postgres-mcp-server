@@ -1,0 +1,38 @@
+# Credentials — never commit
+.env
+
+# Internal Claude Code context
+CLAUDE.md
+
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Business data — keep off version control
+mart_docs/
+knowledge/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Logs
+*.log
+server.log
+nohup.out
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

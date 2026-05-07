@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "postgres-analytics": {
+      "command": "/Users/<your-username>/Desktop/mcp_server/.venv/bin/python",
+      "args": [
+        "/Users/<your-username>/Desktop/mcp_server/server.py"
+      ]
+    }
+  },
+  "preferences": {
+    "coworkScheduledTasksEnabled": true,
+    "ccdScheduledTasksEnabled": true,
+    "sidebarMode": "chat",
+    "coworkWebSearchEnabled": true
+  }
+}
