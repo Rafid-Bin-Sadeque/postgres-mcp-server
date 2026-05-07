@@ -2,8 +2,8 @@ import os
 
 DB_HOST     = os.environ.get("DB_HOST", "localhost")
 DB_PORT     = int(os.environ.get("DB_PORT", "5432"))
-DB_NAME     = os.environ.get("DB_NAME", "analytics")
-DB_USER     = os.environ.get("DB_USER", "readonly_user")
+DB_NAME     = os.environ.get("DB_NAME", "")
+DB_USER     = os.environ.get("DB_USER", "")
 DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
 
 # Hard cap on rows returned per query — protects Claude's context window

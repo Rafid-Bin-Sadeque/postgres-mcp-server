@@ -174,13 +174,13 @@ location / {
 ## DB User Setup (Least Privilege)
 
 ```sql
-CREATE USER readonly_user WITH PASSWORD 'your_password';
-GRANT CONNECT ON DATABASE analytics TO readonly_user;
-GRANT USAGE ON SCHEMA marts, reporting, public TO readonly_user;
-GRANT SELECT ON ALL TABLES IN SCHEMA marts TO readonly_user;
-GRANT SELECT ON ALL TABLES IN SCHEMA reporting TO readonly_user;
-ALTER DEFAULT PRIVILEGES IN SCHEMA marts GRANT SELECT ON TABLES TO readonly_user;
-ALTER DEFAULT PRIVILEGES IN SCHEMA reporting GRANT SELECT ON TABLES TO readonly_user;
+CREATE USER your_db_user WITH PASSWORD 'your_password';
+GRANT CONNECT ON DATABASE your_db_name TO your_db_user;
+GRANT USAGE ON SCHEMA marts, reporting, public TO your_db_user;
+GRANT SELECT ON ALL TABLES IN SCHEMA marts TO your_db_user;
+GRANT SELECT ON ALL TABLES IN SCHEMA reporting TO your_db_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA marts GRANT SELECT ON TABLES TO your_db_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA reporting GRANT SELECT ON TABLES TO your_db_user;
 ```
 
 ---

@@ -18,24 +18,24 @@ Run this in your Postgres database (as an admin user):
 
 ```sql
 -- Create the user
-CREATE USER readonly_user WITH PASSWORD 'choose_a_strong_password';
+CREATE USER your_db_user WITH PASSWORD 'choose_a_strong_password';
 
 -- Allow it to connect
-GRANT CONNECT ON DATABASE your_db_name TO readonly_user;
+GRANT CONNECT ON DATABASE your_db_name TO your_db_user;
 
 -- Allow it to see the schemas
-GRANT USAGE ON SCHEMA public TO readonly_user;
-GRANT USAGE ON SCHEMA marts TO readonly_user;
-GRANT USAGE ON SCHEMA reporting TO readonly_user;
+GRANT USAGE ON SCHEMA public TO your_db_user;
+GRANT USAGE ON SCHEMA marts TO your_db_user;
+GRANT USAGE ON SCHEMA reporting TO your_db_user;
 
 -- Allow SELECT on all existing tables
-GRANT SELECT ON ALL TABLES IN SCHEMA marts TO readonly_user;
-GRANT SELECT ON ALL TABLES IN SCHEMA reporting TO readonly_user;
-GRANT SELECT ON ALL TABLES IN SCHEMA public TO readonly_user;
+GRANT SELECT ON ALL TABLES IN SCHEMA marts TO your_db_user;
+GRANT SELECT ON ALL TABLES IN SCHEMA reporting TO your_db_user;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO your_db_user;
 
 -- Allow SELECT on future tables too
-ALTER DEFAULT PRIVILEGES IN SCHEMA marts GRANT SELECT ON TABLES TO readonly_user;
-ALTER DEFAULT PRIVILEGES IN SCHEMA reporting GRANT SELECT ON TABLES TO readonly_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA marts GRANT SELECT ON TABLES TO your_db_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA reporting GRANT SELECT ON TABLES TO your_db_user;
 ```
 
 > Replace `your_db_name`, `marts`, `reporting` with your actual DB name and schema names.
@@ -72,7 +72,7 @@ Open `.env` and fill in your real values:
 DB_HOST=your-postgres-host.example.com
 DB_PORT=5432
 DB_NAME=your_db_name
-DB_USER=readonly_user
+DB_USER=your_db_user
 DB_PASSWORD=the_password_you_set_in_step_1
 ALLOWED_SCHEMAS=public,marts,reporting
 MAX_ROWS=500
@@ -156,7 +156,7 @@ Claude should call the MCP tools automatically and return real data.
 | Problem | Fix |
 |---------|-----|
 | `connection refused` | Check DB_HOST, DB_PORT, and that Postgres accepts remote connections |
-| `permission denied` | Make sure the readonly_user has GRANT SELECT on the schemas |
+| `permission denied` | Make sure the your_db_user has GRANT SELECT on the schemas |
 | `schema not allowed` | Add the schema name to ALLOWED_SCHEMAS in .env |
 | MCP server not showing in Claude | Restart Claude Desktop after editing the config file |
 | Query returns too few rows | Increase MAX_ROWS in .env (keep under 1000 for Claude context) |
